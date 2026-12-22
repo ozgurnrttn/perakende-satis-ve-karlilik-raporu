@@ -1,0 +1,6 @@
+veri/
+__pycache__/
+*.log
+kod/_notlar.md
+**/.pbi/
+*.abf

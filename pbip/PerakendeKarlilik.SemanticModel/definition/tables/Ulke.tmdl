@@ -1,0 +1,43 @@
+table Ulke
+	lineageTag: 7604a276-980a-5d71-af39-d7f327ecd01f
+
+	column 'ulke_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 2964edc0-8629-5e58-ab15-c01be4188630
+		summarizeBy: none
+		sourceColumn: ulke_kodu
+
+	column 'Ülke'
+		dataType: string
+		lineageTag: 044c199e-2621-5c9a-9a27-ca0be9c210be
+		summarizeBy: none
+		sourceColumn: ulke_adi
+
+	column 'AB durumu'
+		dataType: string
+		lineageTag: b0542e64-f1b0-5ba7-9a4a-85cfb53f39fc
+		summarizeBy: none
+		sourceColumn: ab
+
+	column 'Sabit panel'
+		dataType: string
+		lineageTag: b6ea0b8f-f9b5-5208-ad84-1d3ef5cff7d3
+		summarizeBy: none
+		sourceColumn: sabit_panel
+
+	column 'Marj paneli'
+		dataType: string
+		lineageTag: 9de947dd-0106-5511-9c9d-01ef7f51e37e
+		summarizeBy: none
+		sourceColumn: marj_paneli
+
+	partition Ulke = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\ulke.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"ulke_kodu", type text}, {"ulke_adi", type text}, {"ab", type text}, {"sabit_panel", type text}, {"marj_paneli", type text}}, "en-US")
+				in
+				    Tipler

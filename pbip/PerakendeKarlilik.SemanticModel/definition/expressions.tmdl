@@ -1,0 +1,3 @@
+/// CSV klasoru. Proje tasinirsa yalniz bu deger degisir.
+expression VeriKlasoru = "C:\Users\USER\Desktop\calismalar\perakende-karlilik-raporu\cikti\model" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 45e0ec43-3f34-5e5b-8238-95eba850a22e

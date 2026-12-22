@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "s_alt",
+  "position": {
+    "x": 24,
+    "y": 54,
+    "z": 1000,
+    "width": 780,
+    "height": 34,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "NACE sınıf düzeyi (4 haneli). Bazı ülkeler küçük sınıfları gizlilik nedeniyle yayımlamaz; sınıf toplamı genel toplamın %1–5 altında kalır.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "fontWeight": "normal",
+                      "color": "#5B5B6B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'NACE sınıf düzeyi (4 haneli). Bazı ülkeler küçük sınıfları gizlilik nedeniyle yayımlamaz; sınıf toplamı genel toplamın %1–5 altında kalır.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

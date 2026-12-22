@@ -1,0 +1,17 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref expression VeriKlasoru
+
+ref table Olcum
+ref table Sektor
+ref table Ulke
+ref table Yil
+ref table Aylik
+ref table Takvim

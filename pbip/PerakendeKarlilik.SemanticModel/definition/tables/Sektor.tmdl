@@ -1,0 +1,37 @@
+table Sektor
+	lineageTag: 0e35cd92-4c2f-5d52-9f33-029ff8e4a9c6
+
+	column 'nace_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 2679270f-de75-5013-a5ba-36c5b402d839
+		summarizeBy: none
+		sourceColumn: nace_kodu
+
+	column 'Sektör'
+		dataType: string
+		lineageTag: b5295bbb-08f6-5ce0-b346-dec15f08bbca
+		summarizeBy: none
+		sourceColumn: sektor_adi
+
+	column 'NACE düzeyi'
+		dataType: int64
+		lineageTag: 1055c944-d1e8-53d6-9647-0eb6047cb161
+		summarizeBy: none
+		sourceColumn: nace_duzeyi
+
+	column 'Sektör grubu'
+		dataType: string
+		lineageTag: 48bccc9e-b7b6-5520-980a-a01373858268
+		summarizeBy: none
+		sourceColumn: grup_adi
+
+	partition Sektor = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\sektor.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"nace_kodu", type text}, {"sektor_adi", type text}, {"nace_duzeyi", Int64.Type}, {"grup_adi", type text}}, "en-US")
+				in
+				    Tipler

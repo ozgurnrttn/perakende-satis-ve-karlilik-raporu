@@ -1,0 +1,155 @@
+table Olcum
+	lineageTag: 6775d942-d069-557d-b374-d3d4e001edd9
+
+	column 'ulke_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 20cc80f7-8662-50c7-8607-19ea4ceef8a2
+		summarizeBy: none
+		sourceColumn: ulke_kodu
+
+	column 'nace_kodu'
+		dataType: string
+		isHidden
+		lineageTag: d613a489-1698-5ec7-ba1e-003abd0dc731
+		summarizeBy: none
+		sourceColumn: nace_kodu
+
+	column 'yil'
+		dataType: int64
+		isHidden
+		lineageTag: 3b2eaeac-85cd-5b14-90c5-aaf3c0669bf3
+		summarizeBy: none
+		sourceColumn: yil
+
+	column 'ciro_meur'
+		dataType: double
+		isHidden
+		lineageTag: 198ceb59-d970-581a-94d1-1a1d24ff82ce
+		summarizeBy: none
+		sourceColumn: ciro_meur
+
+	column 'brut_marj_meur'
+		dataType: double
+		isHidden
+		lineageTag: f84387eb-d6aa-5db5-90b2-ea1632a9928a
+		summarizeBy: none
+		sourceColumn: brut_marj_meur
+
+	column 'alim_meur'
+		dataType: double
+		isHidden
+		lineageTag: 876d9a8f-269c-5c67-be92-3d303c31143c
+		summarizeBy: none
+		sourceColumn: alim_meur
+
+	column 'calisan'
+		dataType: double
+		isHidden
+		lineageTag: 22366b19-d445-5f8b-a9a6-b43c1bcf0482
+		summarizeBy: none
+		sourceColumn: calisan
+
+	column 'marj_tabani_meur'
+		dataType: double
+		isHidden
+		lineageTag: b160fd2d-a043-5ccd-b548-fb8afd8423da
+		summarizeBy: none
+		sourceColumn: marj_tabani_meur
+
+	column 'beklenen_marj_meur'
+		dataType: double
+		isHidden
+		lineageTag: 80d7d21f-f53c-59f9-ab95-2492893d86d3
+		summarizeBy: none
+		sourceColumn: beklenen_marj_meur
+
+	column 'calisan_tabani_meur'
+		dataType: double
+		isHidden
+		lineageTag: 94245e1e-45f1-52c4-9068-c3e506991692
+		summarizeBy: none
+		sourceColumn: calisan_tabani_meur
+
+	/// Net ciro, milyon avro, cari fiyat (NETTUR_MEUR). Birden çok yıl seçiliyse yılların toplamı.
+	measure 'Ciro (mn €)' = CALCULATE(SUM('Olcum'[ciro_meur]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi]))
+		formatString: "#,0"
+		lineageTag: 3517eee4-ec4c-51d6-9a38-a1658527dce2
+
+	/// Net ciro, milyar avro, cari fiyat.
+	measure 'Ciro (mlr €)' = DIVIDE([Ciro (mn €)], 1000)
+		formatString: "#,0"
+		lineageTag: 4f58d654-3ea3-5cc0-b44b-591315b210f3
+
+	/// Yeniden satış mallarında brüt kâr marjı, milyon avro (GM_GD_RS_MEUR). Marjı bozuk ülke-yıllar hariç.
+	measure 'Brüt kâr (mn €)' = CALCULATE(SUM('Olcum'[brut_marj_meur]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi]))
+		formatString: "#,0"
+		lineageTag: 4ad10a31-aa67-5fb1-af7d-862cfc37b002
+
+	/// Marjı ve ölçütü olan satırların cirosu; oranların paydası.
+	measure '_Marj tabanı' = CALCULATE(SUM('Olcum'[marj_tabani_meur]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi]))
+		formatString: "#,0"
+		isHidden
+		lineageTag: 26bfeee9-35a8-5182-8dfa-2a215afff8d7
+
+	/// Aynı ciro, sektörün medyan marjıyla çalışsaydı oluşacak brüt kâr.
+	measure '_Beklenen kâr' = CALCULATE(SUM('Olcum'[beklenen_marj_meur]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi]))
+		formatString: "#,0"
+		isHidden
+		lineageTag: 7d8ee5d5-7cc6-5406-89a9-fa28cc4b9069
+
+	/// Brüt kâr / ciro. Toplamların oranı; satır oranlarının ortalaması değil.
+	measure 'Marj oranı' = DIVIDE([Brüt kâr (mn €)], [_Marj tabanı])
+		formatString: "0.0%"
+		lineageTag: e785cc4f-e320-5a49-bd37-bc074ee2246c
+
+	/// Aynı sektör ve yılda ülkelerin medyan marj oranı, ciroyla ağırlıklı. Kurum hedefi değildir.
+	measure 'Ölçüt marj oranı' = DIVIDE([_Beklenen kâr], [_Marj tabanı])
+		formatString: "0.0%"
+		lineageTag: 5af1c873-fe37-5d5c-b21a-5f629d3d9869
+
+	/// Gerçekleşen brüt kâr / ölçüte göre beklenen brüt kâr. %100 = medyan ülke düzeyi.
+	measure 'Ölçüt gerçekleşmesi' = DIVIDE([Brüt kâr (mn €)], [_Beklenen kâr])
+		formatString: "0.0%"
+		lineageTag: d160a672-6f95-54fd-93db-05956caf477c
+
+	/// Yıllar üzerinden toplanan çalışan; yalnız oranlarda kullanılır.
+	measure '_Çalışan-yıl' = CALCULATE(SUM('Olcum'[calisan]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi]))
+		formatString: "#,0"
+		isHidden
+		lineageTag: 8a60e15e-527c-5966-a14f-9b1a45ecf6c6
+
+	/// Çalışan sayısı (EMP_NR). Stok değişken: birden çok yıl seçiliyse toplam değil yıllık ortalama.
+	measure 'Çalışan sayısı' = AVERAGEX(VALUES('Yil'[Yıl]), [_Çalışan-yıl])
+		formatString: "#,0"
+		lineageTag: 0425a194-3b01-5d43-8b53-cc902aca107d
+
+	/// Çalışan sayısı, milyon kişi.
+	measure 'Çalışan (mn)' = DIVIDE([Çalışan sayısı], 1000000)
+		formatString: "#,0.0"
+		lineageTag: 81fceae5-4693-5e54-b0de-9f61e7240977
+
+	/// Ciro / çalışan, bin avro. Çalışan sayısı olmayan satırların cirosu paya girmez.
+	measure 'Çalışan başına ciro (bin €)' = DIVIDE(CALCULATE(SUM('Olcum'[calisan_tabani_meur]), 'Sektor'[NACE düzeyi] = MIN('Sektor'[NACE düzeyi])) * 1000, [_Çalışan-yıl])
+		formatString: "#,0"
+		lineageTag: a5c716c9-dc62-575a-9b6c-dea3a0d77c1b
+
+	/// Seçili son yılın bir önceki yıla göre değişimi; yalnız dört yılın hepsinde verisi olan ülkeler.
+	measure 'Yıllık ciro değişimi' = VAR y = MAX('Yil'[Yıl]) VAR simdi = CALCULATE([Ciro (mn €)], 'Yil'[Yıl] = y, 'Ulke'[Sabit panel] = "Evet") VAR once = CALCULATE([Ciro (mn €)], 'Yil'[Yıl] = y - 1, 'Ulke'[Sabit panel] = "Evet") RETURN IF(NOT ISBLANK(once) && NOT ISBLANK(simdi), DIVIDE(simdi, once) - 1)
+		formatString: "0.0%"
+		lineageTag: 589c336b-f528-5156-b67c-8baf025af80f
+
+	/// Seçimde verisi olan ülke sayısı.
+	measure 'Ülke sayısı' = DISTINCTCOUNT('Olcum'[ulke_kodu])
+		formatString: "#,0"
+		lineageTag: 117ea3ed-6b9b-582b-b5d9-442e19a42fb6
+
+	partition Olcum = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\olcum.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"ulke_kodu", type text}, {"nace_kodu", type text}, {"yil", Int64.Type}, {"ciro_meur", type number}, {"brut_marj_meur", type number}, {"alim_meur", type number}, {"calisan", type number}, {"marj_tabani_meur", type number}, {"beklenen_marj_meur", type number}, {"calisan_tabani_meur", type number}}, "en-US")
+				in
+				    Tipler

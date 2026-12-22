@@ -1,0 +1,39 @@
+table Takvim
+	lineageTag: 1e0a7c02-a64d-5c31-adef-20301bebfc50
+
+	column 'ay_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 323ced06-b121-5075-a6be-15a98cba526f
+		summarizeBy: none
+		sourceColumn: ay_kodu
+
+	column 'Ay'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: c9382b1b-e3ad-53e3-9d52-cbd31117f72a
+		summarizeBy: none
+		sourceColumn: ay
+
+	column 'yil'
+		dataType: int64
+		isHidden
+		lineageTag: 313096dc-134f-5199-bcb9-19e787228131
+		summarizeBy: none
+		sourceColumn: yil
+
+	column 'Çeyrek'
+		dataType: string
+		lineageTag: c4ebe431-4cf9-50c8-bc7e-b74977b1a8c9
+		summarizeBy: none
+		sourceColumn: ceyrek
+
+	partition Takvim = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\takvim.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"ay_kodu", type text}, {"ay", type date}, {"yil", Int64.Type}, {"ceyrek", type text}}, "en-US")
+				in
+				    Tipler

@@ -1,0 +1,23 @@
+relationship 978696c1-0b9f-5c16-8b15-acefaf4cf96b
+	fromColumn: Olcum.ulke_kodu
+	toColumn: Ulke.ulke_kodu
+
+relationship b9a45581-65ef-54b5-8417-3c2a89e84a1c
+	fromColumn: Olcum.nace_kodu
+	toColumn: Sektor.nace_kodu
+
+relationship 8cd34590-3e6a-5861-9a90-ceb18e30ff28
+	fromColumn: Olcum.yil
+	toColumn: Yil.Yıl
+
+relationship c8a2670b-0006-583e-b37b-50c1f434dbb4
+	fromColumn: Aylik.ulke_kodu
+	toColumn: Ulke.ulke_kodu
+
+relationship 067be79f-baa9-599d-8cd2-ca652dd49eab
+	fromColumn: Aylik.ay_kodu
+	toColumn: Takvim.ay_kodu
+
+relationship 16db4079-7cc6-5472-9f02-a228b2cadef9
+	fromColumn: Takvim.yil
+	toColumn: Yil.Yıl

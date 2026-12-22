@@ -1,0 +1,48 @@
+nace_kodu;sektor_adi;nace_duzeyi;grup_adi
+G47;Perakende ticaret (motorlu taşıt hariç);1;
+G471;İhtisaslaşmamış mağazalarda perakende;2;İhtisaslaşmamış mağazalarda perakende
+G4711;Gıda ağırlıklı ihtisaslaşmamış mağazalar;3;İhtisaslaşmamış mağazalarda perakende
+G4719;Diğer ihtisaslaşmamış mağazalar;3;İhtisaslaşmamış mağazalarda perakende
+G472;Gıda, içecek ve tütün mağazaları;2;Gıda, içecek ve tütün mağazaları
+G4721;Meyve ve sebze;3;Gıda, içecek ve tütün mağazaları
+G4722;Et ve et ürünleri;3;Gıda, içecek ve tütün mağazaları
+G4723;Balık ve deniz ürünleri;3;Gıda, içecek ve tütün mağazaları
+G4724;Ekmek, pasta ve şekerleme;3;Gıda, içecek ve tütün mağazaları
+G4725;İçecek;3;Gıda, içecek ve tütün mağazaları
+G4726;Tütün ürünleri;3;Gıda, içecek ve tütün mağazaları
+G4729;Diğer gıda mağazaları;3;Gıda, içecek ve tütün mağazaları
+G473;Akaryakıt;2;Akaryakıt
+G4730;Akaryakıt istasyonları;3;Akaryakıt
+G474;Bilgi ve iletişim ekipmanı;2;Bilgi ve iletişim ekipmanı
+G4741;Bilgisayar, çevre birimi ve yazılım;3;Bilgi ve iletişim ekipmanı
+G4742;Telekomünikasyon ekipmanı;3;Bilgi ve iletişim ekipmanı
+G4743;Ses ve görüntü cihazları;3;Bilgi ve iletişim ekipmanı
+G475;Diğer ev eşyaları;2;Diğer ev eşyaları
+G4751;Tekstil ürünleri;3;Diğer ev eşyaları
+G4752;Hırdavat, boya ve cam;3;Diğer ev eşyaları
+G4753;Halı ve yer/duvar kaplamaları;3;Diğer ev eşyaları
+G4754;Beyaz eşya ve elektrikli ev aletleri;3;Diğer ev eşyaları
+G4759;Mobilya, aydınlatma ve ev eşyası;3;Diğer ev eşyaları
+G476;Kültür ve eğlence ürünleri;2;Kültür ve eğlence ürünleri
+G4761;Kitap;3;Kültür ve eğlence ürünleri
+G4762;Gazete ve kırtasiye;3;Kültür ve eğlence ürünleri
+G4763;Müzik ve video kayıtları;3;Kültür ve eğlence ürünleri
+G4764;Spor malzemeleri;3;Kültür ve eğlence ürünleri
+G4765;Oyun ve oyuncak;3;Kültür ve eğlence ürünleri
+G477;Diğer ihtisaslaşmış mağazalar;2;Diğer ihtisaslaşmış mağazalar
+G4771;Giyim;3;Diğer ihtisaslaşmış mağazalar
+G4772;Ayakkabı ve deri ürünleri;3;Diğer ihtisaslaşmış mağazalar
+G4773;Eczane;3;Diğer ihtisaslaşmış mağazalar
+G4774;Tıbbi ve ortopedik ürünler;3;Diğer ihtisaslaşmış mağazalar
+G4775;Kozmetik ve kişisel bakım;3;Diğer ihtisaslaşmış mağazalar
+G4776;Çiçek, bitki, tohum ve evcil hayvan;3;Diğer ihtisaslaşmış mağazalar
+G4777;Saat ve mücevher;3;Diğer ihtisaslaşmış mağazalar
+G4778;Diğer yeni ürünler;3;Diğer ihtisaslaşmış mağazalar
+G4779;İkinci el ürünler;3;Diğer ihtisaslaşmış mağazalar
+G478;Tezgâh ve pazarlarda perakende;2;Tezgâh ve pazarlarda perakende
+G4781;Pazarda gıda, içecek ve tütün;3;Tezgâh ve pazarlarda perakende
+G4782;Pazarda tekstil, giyim ve ayakkabı;3;Tezgâh ve pazarlarda perakende
+G4789;Pazarda diğer ürünler;3;Tezgâh ve pazarlarda perakende
+G479;Mağaza dışı perakende;2;Mağaza dışı perakende
+G4791;Posta siparişi ve internet;3;Mağaza dışı perakende
+G4799;Diğer mağaza dışı perakende;3;Mağaza dışı perakende

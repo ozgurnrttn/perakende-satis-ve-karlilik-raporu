@@ -1,0 +1,11 @@
+EVALUATE SUMMARIZECOLUMNS('Yil'[Yıl], TREATAS({2021,2022,2023,2024},'Yil'[Yıl]), "ciro",[Ciro (mn €)],"kar",[Brüt kâr (mn €)],"oran",[Marj oranı],"olcut",[Ölçüt marj oranı],"calisan",[Çalışan sayısı],"cbc",[Çalışan başına ciro (bin €)],"buyume",[Yıllık ciro değişimi],"ulke",[Ülke sayısı]) ORDER BY [Yıl]
+---
+EVALUATE ROW("dort_yil_calisan",[Çalışan sayısı])
+---
+EVALUATE TOPN(5, CALCULATETABLE(SUMMARIZECOLUMNS('Sektor'[Sektör],"ciro",[Ciro (mn €)],"oran",[Marj oranı],"olcut",[Ölçüt marj oranı],"ger",[Ölçüt gerçekleşmesi]),'Sektor'[NACE düzeyi]=3,'Yil'[Yıl]=2024),[ciro])
+---
+EVALUATE CALCULATETABLE(ROW("ciro",[Ciro endeksi],"hacim",[Hacim endeksi],"fiyat",[Fiyat endeksi, son ay],"h12",[Hacim endeksi, son 12 ay]),'Ulke'[Ülke]="Türkiye")
+---
+EVALUATE ROW("medyan_fiyat_son",[Fiyat endeksi, son ay],"satir",COUNTROWS('Olcum'),"aylik",COUNTROWS('Aylik'))
+---
+EVALUATE ADDCOLUMNS(FILTER(VALUES('Takvim'[Ay]), NOT ISBLANK([Ciro endeksi])), "ciro", [Ciro endeksi], "hacim", [Hacim endeksi], "fiyat", [Zımni fiyat endeksi]) ORDER BY [Ay]

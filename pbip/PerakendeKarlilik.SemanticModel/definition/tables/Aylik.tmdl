@@ -1,0 +1,65 @@
+table Aylik
+	lineageTag: 61fb45dd-9dc5-54f9-ac30-149ea73e0d36
+
+	column 'ulke_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 17b695ae-e24b-59ed-8734-ea40195fe954
+		summarizeBy: none
+		sourceColumn: ulke_kodu
+
+	column 'ay_kodu'
+		dataType: string
+		isHidden
+		lineageTag: 8fbcc9bd-1cac-59d4-9f28-fee8d7f33f82
+		summarizeBy: none
+		sourceColumn: ay_kodu
+
+	column 'ciro_endeksi'
+		dataType: double
+		isHidden
+		lineageTag: 37c4ae51-29a5-5fbc-8d04-d420cdd0e389
+		summarizeBy: none
+		sourceColumn: ciro_endeksi
+
+	column 'hacim_endeksi'
+		dataType: double
+		isHidden
+		lineageTag: 38d9380f-5946-506a-95e7-cd09d0b8da81
+		summarizeBy: none
+		sourceColumn: hacim_endeksi
+
+	/// Net ciro endeksi, 2021=100, takvim etkisinden arındırılmış. Çok ülkede medyan ülke.
+	measure 'Ciro endeksi' = MEDIANX(FILTER(ADDCOLUMNS(VALUES('Ulke'[ulke_kodu]), "@d", CALCULATE(AVERAGE('Aylik'[ciro_endeksi]))), NOT ISBLANK([@d])), [@d])
+		formatString: "#,0.0"
+		lineageTag: f504bd41-cffa-5ffa-a5a2-c42945dedb39
+
+	/// Satış hacmi endeksi, 2021=100. Çok ülkede medyan ülke.
+	measure 'Hacim endeksi' = MEDIANX(FILTER(ADDCOLUMNS(VALUES('Ulke'[ulke_kodu]), "@d", CALCULATE(AVERAGE('Aylik'[hacim_endeksi]))), NOT ISBLANK([@d])), [@d])
+		formatString: "#,0.0"
+		lineageTag: 0163b95d-3dd4-51bd-a0ff-44bf60dfae69
+
+	/// Ciro endeksi / hacim endeksi x 100. Cironun ne kadarının fiyattan geldiğini gösterir.
+	measure 'Zımni fiyat endeksi' = MEDIANX(FILTER(ADDCOLUMNS(VALUES('Ulke'[ulke_kodu]), "@d", CALCULATE(DIVIDE(SUM('Aylik'[ciro_endeksi]), SUM('Aylik'[hacim_endeksi])) * 100)), NOT ISBLANK([@d])), [@d])
+		formatString: "#,0.0"
+		lineageTag: 935abece-8bef-5f45-95e8-0a9d06c2322c
+
+	/// Seçili dönemin son ayındaki zımni fiyat endeksi.
+	measure 'Fiyat endeksi, son ay' = VAR son = MAX('Takvim'[Ay]) RETURN CALCULATE([Zımni fiyat endeksi], 'Takvim'[Ay] = son)
+		formatString: "#,0.0"
+		lineageTag: 9656cf9b-f065-55e6-b57e-c69846665dc4
+
+	/// Seçili dönemin son 12 ayının ortalama satış hacmi; mevsim etkisi dengelenir.
+	measure 'Hacim endeksi, son 12 ay' = VAR son = MAX('Takvim'[Ay]) RETURN CALCULATE([Hacim endeksi], 'Takvim'[Ay] > EDATE(son, -12) && 'Takvim'[Ay] <= son)
+		formatString: "#,0.0"
+		lineageTag: 422febbf-ec0f-538f-bb94-5b6bb2a9a056
+
+	partition Aylik = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\aylik.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"ulke_kodu", type text}, {"ay_kodu", type text}, {"ciro_endeksi", type number}, {"hacim_endeksi", type number}}, "en-US")
+				in
+				    Tipler

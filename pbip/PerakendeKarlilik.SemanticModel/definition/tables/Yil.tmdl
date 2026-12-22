@@ -1,0 +1,18 @@
+table Yil
+	lineageTag: 94902a82-badd-5721-95f9-73de9d71c27f
+
+	column 'Yıl'
+		dataType: int64
+		lineageTag: 6100bbad-f22e-5645-b8be-4193f7face71
+		summarizeBy: none
+		sourceColumn: yil
+
+	partition Yil = m
+		mode: import
+		source =
+				let
+				    Kaynak = Csv.Document(File.Contents(VeriKlasoru & "\yil.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Basliklar = Table.PromoteHeaders(Kaynak, [PromoteAllScalars=true]),
+				    Tipler = Table.TransformColumnTypes(Basliklar, {{"yil", Int64.Type}}, "en-US")
+				in
+				    Tipler

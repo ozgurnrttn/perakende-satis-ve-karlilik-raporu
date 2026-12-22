@@ -1,0 +1,219 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "s_tablo",
+  "position": {
+    "x": 24,
+    "y": 100,
+    "z": 4000,
+    "width": 760,
+    "height": 604,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sektor"
+                    }
+                  },
+                  "Property": "Sektör"
+                }
+              },
+              "queryRef": "Sektor.Sektör",
+              "nativeQueryRef": "NACE sınıfı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Ciro (mn €)"
+                }
+              },
+              "queryRef": "Olcum.Ciro (mn €)",
+              "nativeQueryRef": "Ciro (mn €)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Brüt kâr (mn €)"
+                }
+              },
+              "queryRef": "Olcum.Brüt kâr (mn €)",
+              "nativeQueryRef": "Brüt kâr (mn €)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Marj oranı"
+                }
+              },
+              "queryRef": "Olcum.Marj oranı",
+              "nativeQueryRef": "Marj oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Ölçüt marj oranı"
+                }
+              },
+              "queryRef": "Olcum.Ölçüt marj oranı",
+              "nativeQueryRef": "Ölçüt marj oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Ölçüt gerçekleşmesi"
+                }
+              },
+              "queryRef": "Olcum.Ölçüt gerçekleşmesi",
+              "nativeQueryRef": "Ölçüt gerçekleşmesi"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Olcum"
+                  }
+                },
+                "Property": "Ciro (mn €)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sınıf bazında ciro, kâr ve ölçüt'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Her perakende sınıfı için ciro, brüt kâr, marj oranı, ölçüt ve gerçekleşme tablosu.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f_s1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sektor"
+              }
+            },
+            "Property": "NACE düzeyi"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Sektor",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "NACE düzeyi"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "3L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

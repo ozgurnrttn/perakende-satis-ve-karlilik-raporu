@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.5.0/schema.json",
+  "name": "u_tablo",
+  "position": {
+    "x": 24,
+    "y": 100,
+    "z": 4000,
+    "width": 700,
+    "height": 604,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ulke"
+                    }
+                  },
+                  "Property": "Ülke"
+                }
+              },
+              "queryRef": "Ulke.Ülke",
+              "nativeQueryRef": "Ülke"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Ciro (mn €)"
+                }
+              },
+              "queryRef": "Olcum.Ciro (mn €)",
+              "nativeQueryRef": "Ciro (mn €)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Marj oranı"
+                }
+              },
+              "queryRef": "Olcum.Marj oranı",
+              "nativeQueryRef": "Marj oranı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Ölçüt gerçekleşmesi"
+                }
+              },
+              "queryRef": "Olcum.Ölçüt gerçekleşmesi",
+              "nativeQueryRef": "Ölçüt gerçekleşmesi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Çalışan sayısı"
+                }
+              },
+              "queryRef": "Olcum.Çalışan sayısı",
+              "nativeQueryRef": "Çalışan sayısı"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Olcum"
+                    }
+                  },
+                  "Property": "Çalışan başına ciro (bin €)"
+                }
+              },
+              "queryRef": "Olcum.Çalışan başına ciro (bin €)",
+              "nativeQueryRef": "Çalışan başına ciro (bin €)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Olcum"
+                  }
+                },
+                "Property": "Ciro (mn €)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ülke bazında satış, kârlılık ve verimlilik'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Her ülke için ciro, marj oranı, ölçüt gerçekleşmesi, çalışan ve çalışan başına ciro.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

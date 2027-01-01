@@ -2,7 +2,7 @@
 
 34 ülkenin perakende verisini dört sayfalık bir Power BI raporunda topladım: ciro artışının ne kadarı fiyattan geldi, hangi ülke ve sektör olağandan kârlı?
 
-Ayrıntılı anlatım: [ozgurnurettinozturk.com/perakende-satis-ve-karlilik-raporu](https://ozgurnurettinozturk.com/projeler/perakende-satis-ve-karlilik-raporu)
+Ayrıntılı anlatım: [ozgurnurettinozturk.com/projeler/perakende-satis-ve-karlilik-raporu](https://ozgurnurettinozturk.com/projeler/perakende-satis-ve-karlilik-raporu)
 
 ![Genel bakış](gorsel/genel.png)
 
